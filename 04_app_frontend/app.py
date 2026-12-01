@@ -22,6 +22,7 @@ st.set_page_config(
 
 
 def _init_state(question_count: int) -> None:
+    st.session_state.setdefault("started", False)
     st.session_state.setdefault("q_index", 0)
     st.session_state.setdefault("results", None)
     st.session_state.setdefault("revealed", False)
@@ -33,6 +34,7 @@ def _init_state(question_count: int) -> None:
 
 
 def _reset_show() -> None:
+    st.session_state.started = False
     st.session_state.q_index = 0
     st.session_state.results = None
     st.session_state.revealed = False
@@ -181,6 +183,8 @@ def main() -> None:
         _apply_scores(question, current_results)
 
     st.html(hero_html(q_index, len(questions), api_ok))
+    if not st.session_state.started and st.button("Start quizz", type="primary"):
+        st.session_state.started = True
     st.html(
         question_card_html(
             question.number,
@@ -238,7 +242,7 @@ def main() -> None:
         else:
             st.html('<div class="docs-placeholder"></div>')
 
-    if stored is None:
+    if st.session_state.started and stored is None:
         if st.session_state.pop("flush_ui", False):
             st.rerun()
         _fetch_answers(question, podium_slot)

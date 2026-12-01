@@ -25,12 +25,18 @@ class LLMProvider():
                 base_url=config.anthropic_api_url,
                 api_key=config.anthropic_api_key, 
                 default_headers={
-                    "api-key": config.anthropic_api_key,
+                    "x-api-key": config.anthropic_api_key,
                     "anthropic-version": config.anthropic_version
                 }
             )
 
         self.llm = llm
-        self.structured_llm = llm.with_structured_output(MultipleChoiceAnswer)
+        if config.use_local_llm:
+            self.structured_llm = llm.with_structured_output(MultipleChoiceAnswer)
+        else:
+            # This gateway model rejects the forced tool calls used by the default method.
+            self.structured_llm = llm.with_structured_output(
+                MultipleChoiceAnswer, method="json_schema"
+            )
 
 llm_provider = LLMProvider()

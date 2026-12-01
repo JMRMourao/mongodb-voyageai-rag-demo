@@ -1,0 +1,8 @@
+{
+  "name": "voyage-rag-demo",
+  "private": true,
+  "scripts": {
+    "demo": "bash run_demo.bash",
+    "start": "npm run demo"
+  }
+}

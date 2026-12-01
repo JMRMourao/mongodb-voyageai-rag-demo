@@ -1,1 +1,1 @@
-streamlit run app.py --client.toolbarMode "viewer" --browser.gatherUsageStats false
+exec streamlit run app.py --server.port 8501 --client.toolbarMode "viewer" --browser.gatherUsageStats false

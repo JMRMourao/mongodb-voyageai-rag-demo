@@ -29,7 +29,7 @@ lmstudio_api_key = "lm-studio"
 lmstudio_temperature = 0
 
 # LLM configs
-anthropic_model_id = "claude-haiku-4-5"
+anthropic_model_id = os.getenv("ANTHROPIC_MODEL_ID", "claude-haiku-4-5")
 anthropic_version = "2023-06-01"
 anthropic_api_url = os.getenv("ANTHROPIC_API_URL")
 anthropic_api_key = os.getenv("ANTHROPIC_API_KEY")

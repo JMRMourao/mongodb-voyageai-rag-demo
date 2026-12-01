@@ -228,6 +228,24 @@ The hero banner uses `/healthcheck` to show whether the backend is reachable.
 
 ## Suggested run order
 
+### One-command demo startup
+
+After the one-time setup above (Python dependencies, backend `.env`, and the
+embedded knowledge base with ready search indexes), run from the repo root:
+
+```bash
+npm run demo
+```
+
+This uses the existing `.venv`, starts the backend, and waits for its healthcheck
+before starting Streamlit in the same terminal. No `npm install` or virtual
+environment activation is needed. Open
+<http://localhost:8501> and press **Ctrl+C** in the terminal to stop both apps.
+The backend uses port **8080** and the frontend uses **8501**. Stop any previous
+demo before starting another. `npm start` also works.
+
+### First-time setup order
+
 1. Import `00_chunked_docs/*.ndjson` into `test_voyage_rag.mongodb_search_kb`
 2. Run `01_build_mongodb_kb/01_build_mongodb_kb.ipynb` and wait for indexes to become READY
 3. Add `02_app_backend/.env` (include `ANTHROPIC_API_KEY` and `ANTHROPIC_API_URL` unless you switched to LM Studio) and start the API

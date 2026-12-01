@@ -5,9 +5,8 @@ from dataclasses import dataclass
 QUESTIONS: dict[int, dict] = {
     1: {
         "stem": (
-            "Quale provider viene usato in MongoDB Search per la funzione di autoEmbed, "
-            "ovvero per abilitare la generazione automatizzata di text embedding sui "
-            "documenti nel database?"
+            "Que fornecedor é utilizado pelo MongoDB Search na funcionalidade autoEmbed "
+            "para gerar automaticamente embeddings de texto dos documentos na base de dados?"
         ),
         "options": {
             "A": "OpenAI",
@@ -19,9 +18,9 @@ QUESTIONS: dict[int, dict] = {
     },
     2: {
         "stem": (
-            "Nella definizione di un indice di vectorSearch in MongoDB, quale valore "
-            "indicare per il campo fields.quantization affinchè ciascuna dimensione "
-            "occupi esattamente un byte di memoria?"
+            "Ao definir um índice vectorSearch no MongoDB, que valor deve ser atribuído "
+            "ao campo fields.quantization para que cada dimensão ocupe exatamente "
+            "um byte de memória?"
         ),
         "options": {
             "A": 'scalar',
@@ -33,9 +32,9 @@ QUESTIONS: dict[int, dict] = {
     },
     3: {
         "stem": (
-            "In una pipeline di aggregation MongoDB, quale stage - attualmente in "
-            "Public Preview - consente di invocare un reranker Voyage AI direttamente "
-            "all'interno di una query?"
+            "Numa pipeline de agregação do MongoDB, que etapa, atualmente em "
+            "pré-visualização pública, permite invocar um reranker da Voyage AI "
+            "diretamente numa consulta?"
         ),
         "options": {
             "A": "$rankFusion",
@@ -58,7 +57,7 @@ class Question:
 
 
 def _prompt(stem: str, options: dict[str, str]) -> str:
-    lines = [stem, "", "Opzioni:"]
+    lines = [stem, "", "Opções:"]
     lines.extend(f"- {letter}) {options[letter]}" for letter in ("A", "B", "C", "D"))
     return "\n".join(lines)
 
